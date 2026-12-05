@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fraud Shield</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div><h1>Fraud <span>Shield</span></h1><p>Check a message, link or call before you act.</p></div>
+<p class="help">Cyber fraud helpline <strong>1930</strong></p></header>
+<main>
+<section class="stats" aria-label="Your summary">
+  <div><b id="sTotal">0</b><span>Checks saved</span></div>
+  <div><b id="sHigh">0</b><span>High risk</span></div>
+  <div><b id="sMed">0</b><span>Medium risk</span></div>
+</section>
+
+<section class="panel" id="inputPanel">
+  <h2>1. What do you want to check?</h2>
+  <div class="tabs" role="group" aria-label="Type">
+    <button type="button" data-kind="sms" aria-pressed="true">SMS</button>
+    <button type="button" data-kind="whatsapp" aria-pressed="false">WhatsApp</button>
+    <button type="button" data-kind="email" aria-pressed="false">Email</button>
+    <button type="button" data-kind="url" aria-pressed="false">Link</button>
+    <button type="button" data-kind="call" aria-pressed="false">Call</button>
+  </div>
+  <form id="form">
+    <div id="emailFields" hidden>
+      <label for="sender">Sender's email address</label><input id="sender" maxlength="200" autocomplete="off">
+      <label for="subject">Subject</label><input id="subject" maxlength="300" autocomplete="off">
+    </div>
+    <div id="callTools" hidden>
+      <p class="muted">Put the call on speaker near this device. Listening stops after 5 sentences or 40 seconds. Tell the caller you are checking the call. Your browser's speech service processes the audio.</p>
+      <button type="button" id="mic" class="ghost">Listen to the call</button><p id="micStatus" role="status"></p>
+    </div>
+    <label for="text" id="textLabel">Paste the SMS here</label>
+    <textarea id="text" maxlength="8000" rows="7"></textarea>
+    <label class="tick"><input type="checkbox" id="useAi"> <span>Also use Gemini AI. This sends the text to Google, with long numbers and codes masked where recognised.</span></label>
+    <div class="actions"><button type="submit" id="go">Check now</button><button type="button" id="clear" class="ghost">Clear</button><button type="button" id="example" class="ghost">Show an example</button></div>
+    <p id="error" role="alert"></p>
+  </form>
+</section>
+
+<section class="panel" id="result" hidden aria-live="polite">
+  <h2>2. Result</h2>
+  <div class="score"><div><b id="score"></b><span>out of 100</span></div><div class="grow"><p id="label"></p><meter id="meter" min="0" max="100" low="35" high="70" optimum="0"></meter><p id="note" class="muted"></p></div></div>
+  <h3>Why</h3><ul id="reasons"></ul>
+  <div id="aiBlock"><h3>AI observations</h3><ul id="aiReasons"></ul></div>
+  <h3>What to do</h3><ol id="tips"></ol>
+  <p class="warn">A low score never proves that a message, caller or link is safe.</p>
+  <button type="button" id="report" class="ghost">Copy report for police</button> <span id="copied" role="status"></span>
+  <p class="muted">Nothing is sent to police by this app. File the report yourself at cybercrime.gov.in or on 1930.</p>
+</section>
+
+<section class="panel">
+  <h2>Already shared something?</h2>
+  <details><summary>I sent money</summary><p>Call 1930 and your bank now. Keep the transaction number.</p></details>
+  <details><summary>I shared an OTP, PIN or my screen</summary><p>Ask your bank to block cards, UPI and net banking. Disconnect the internet, remove the app, and change passwords from another device.</p></details>
+  <details><summary>I sent my Aadhaar or ID photo</summary><p>Lock Aadhaar biometrics in the Aadhaar app or at myaadhaar.uidai.gov.in. Check mobile numbers in your name at sancharsaathi.gov.in. Watch bank messages and your credit report.</p></details>
+  <details><summary>Someone threatens me after a video call</summary><p>Do not pay. Save the threat, tell someone you trust and report it.</p></details>
+</section>
+
+<section class="panel">
+  <h2>History</h2>
+  <p class="muted">Saved only in this browser. Clear it on a shared device.</p>
+  <ul id="history"></ul>
+  <button type="button" id="wipe" class="ghost">Delete history</button>
+</section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
